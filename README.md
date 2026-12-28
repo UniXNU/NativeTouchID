@@ -21,12 +21,11 @@ Native Touch ID (Mesa BiometricKit) support for the sheng board on macOS.
 - `stubs/` — BiometricKit and BiometricSupport framework stubs used at build
   time.
 
-The sources are copied into `UniXNU-sheng/scripts/fp` by the integration
-patches in `Sheng-XNU-DualBooter` and compiled into `sheng-biometricd`. The
-packaged binary is staged as `libexec/biometrickitd` in the owner addon and
-mounted over `/usr/libexec`; no standalone application, user installer, PAM
-module, SecurityAgent plug-in or custom LaunchDaemon is part of this
-architecture.
+The sources are copied into `UniXNU-sheng/scripts/fp` and compiled into
+`sheng-biometricd`. The packaged binary is staged as `libexec/biometrickitd`
+in the owner addon and mounted over `/usr/libexec`; no standalone application,
+user installer, PAM module, SecurityAgent plug-in or custom LaunchDaemon is
+part of this architecture.
 
 The kernel-side FPC1020 probe, TA firmware staging and `ShengFingerprint.h`
 control interface live in `UniXNU-sheng`. Proprietary firmware blobs are never
