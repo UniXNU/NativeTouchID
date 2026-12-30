@@ -1338,7 +1338,6 @@ static int sheng_aks_bag_uuid(uint8_t out[16])
 
     uint64_t seq = atomic_fetch_add(&_activeSeq, 1) + 1;
     NSUUID *uuid = [NSUUID UUID];
-    NSString *fingerName = [self nextDefaultFingerNameForUser:uid];
     [self activateDeviceOperation:op];
     BiometricKitXPCExportedClientObject *client = op.client;
     dispatch_queue_t cmdQ = [self cmdDispatchQueue] ?: dispatch_get_main_queue();
@@ -1457,7 +1456,9 @@ static int sheng_aks_bag_uuid(uint8_t out[16])
                                 ident.type = 1;
                                 ident.attribute = 0;
                                 ident.entity = (int)fid;
-                                ident.name = fingerName;
+                                // Settings assigns the default "Finger N" name itself and calls updateIdentity: right
+                                // after enrollment. Prefilling "Finger 1" here makes it count an existing named
+                                // identity and start naming at "Finger 2".
                                 ident.creationTime = [NSDate date];
                                 int rc = [self publishEnrolledIdentity:ident];
                                 if (rc) {
