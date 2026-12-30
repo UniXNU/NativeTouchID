@@ -2,6 +2,12 @@
 
 Native Touch ID (Mesa BiometricKit) support for the sheng board on macOS.
 
+## Documentation
+
+- [Userland Integration Guide](docs/userland-integration.md) — kernel
+  control-channel ABI, userland bridge/daemon adaptation steps, and checklist
+  for porting NativeTouchID to another device.
+
 ## Architecture
 
 - `sheng_biometricd.m` — Mesa BiometricKit XPC server daemon. It implements the
